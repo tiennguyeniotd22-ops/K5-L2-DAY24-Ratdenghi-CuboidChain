@@ -6,3 +6,30 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L2,s02f52,18527,Car,Sang,Mai,2,E6,chinh,co,K1,"K1 xoa hop Car xa (x=0.17 y=38.70 z=-0.45) nghi hop ma/khong co vat that"
 1,L2,s02f12,18327,Cyclist,Sang,Tien,3,E6,chinh,co,K2,"K2 xoa hop Cyclist (x=-7.88 y=23.91 z=-0.49) nghi hop ma/khong co vat that"
 1,L2,s02f52,18527,Car,Sang,Tien,3,E6,chinh,khong,K1,"K2 kiem tra lai hop #18527 (K1 da xoa o luot 2): khong du bang chung hop ma, da khoi phuc"
+1,L5,s05f05,3954,Truck,Trinh,Trinh,2,E3,chinh,co,T,"Truck rong 3.01 m, vuot 2.99 m (Bang 4.3 +15%); da thu ve 2.60 m"
+1,L5,s05f14,3964,Car,Trinh,Trinh,3,E1,nang,co,PL,Nguoc dau: camera sau thay dau xe; da quay 180 do
+1,L5,s05f40,4044,Car,Trinh,Trinh,3,E1,nang,co,PL,Nguoc dau: camera truoc thay cua sau va den hau; da quay 180 do
+1,L5,s05f14,3977,Car,Trinh,Trinh,3,E1,nang,co,PL,Nguoc dau: suy tu chieu lan va phan duoi nhin thay (xe bi che); da quay 180 do
+1,L5,s05f14,3960,Car,Trinh,Trinh,3,E2,chinh,co,T,Day ho 0.35 m so voi mat duong; da ha day cham duong va giu noc
+1,L5,s05f14,3961,Car,Trinh,Trinh,3,E2,chinh,co,PL,Day ho 0.31 m so voi mat duong; da ha day cham duong va giu noc
+1,L5,s05f14,3969,Car,Trinh,Trinh,3,E2,chinh,co,PL,Day ho 0.60 m so voi mat duong; da ha day cham duong va giu noc
+1,L5,s05f14,3971,Car,Trinh,Trinh,3,E2,chinh,co,PL,Day ho 1.01 m so voi mat duong; da ha day cham duong va giu noc
+1,L5,s05f40,4044,Car,Trinh,Trinh,3,E2,chinh,co,PL,Day ho 0.44 m so voi mat duong; da ha day cham duong va giu noc
+1,L5,s05f48,4086,Truck,Trinh,Trinh,3,E3,chinh,co,T,"Truck rong 3.01 m, vuot 2.99 m (Bang 4.3 +15%); da thu ve 2.80 m"
+1,L5,s05f14,3969,Car,Trinh,Trinh,3,E7,chinh,co,PL,Tam lech 1.02 m theo chieu doc do hop ngan 3.50 m; da keo dai 5.40 m (chieu dai uoc luong)
+1,L5,s05f30,3994,Car,Trinh,Trinh,3,E6,chinh,co,PL,"Phan thap cua dai cay, khong co xe; da xoa hop"
+1,L5,s05f30,3996,Cyclist,Trinh,Trinh,3,E6,chinh,co,PL,"Dai cay, khong co nguoi di xe; da xoa hop"
+1,L5,s05f30,4004,Cyclist,Trinh,Trinh,3,E6,chinh,co,PL,"Dai cay, khong co nguoi di xe; da xoa hop"
+1,L5,s05f40,4021,Cyclist,Trinh,Trinh,3,E6,chinh,co,PL,"Bui cay, khong co nguoi di xe; da xoa hop"
+1,L5,s05f40,4029,Cyclist,Trinh,Trinh,3,E6,chinh,co,PL,Camera khong thay ro nguoi di xe; da xoa hop
+1,L5,s05f00,3895,Car,Trinh,Trinh,3,E8,nhe,co,PL,Bi che tren camera nhung occluded=0; da bat occluded
+1,L5,s05f00,3897,Car,Trinh,Trinh,3,E8,nhe,co,PL,Bi che tren camera nhung occluded=0; da bat occluded
+1,L5,s05f00,3898,Car,Trinh,Trinh,3,E8,nhe,co,PL,Bi che tren camera nhung occluded=0; da bat occluded
+1,L5,s05f05,3936,Car,Trinh,Trinh,3,E8,nhe,co,PL,Bi che tren camera nhung occluded=0; da bat occluded
+1,L5,s05f05,3938,Car,Trinh,Trinh,3,E8,nhe,co,PL,Bi che tren camera nhung occluded=0; da bat occluded
+1,L5,s05f14,3960,Car,Trinh,Trinh,3,E8,nhe,co,PL,Bi che tren camera nhung occluded=0; da bat occluded
+1,L5,s05f14,3969,Car,Trinh,Trinh,3,E8,nhe,co,PL,Bi che tren camera nhung occluded=0; da bat occluded
+1,L5,s05f14,3977,Car,Trinh,Trinh,3,E8,nhe,co,PL,Bi che tren camera nhung occluded=0; da bat occluded
+1,L5,s05f30,4003,Car,Trinh,Trinh,3,E8,nhe,co,PL,Bi che tren camera nhung occluded=0; da bat occluded
+1,L5,s05f14,4084,Cyclist,Trinh,Trinh,3,E8,nhe,co,T,Bi che tren camera nhung occluded=0; da bat occluded
+1,L5,s05f14,4085,Car,Trinh,Trinh,3,E8,nhe,co,T,Bi che tren camera nhung occluded=0; da bat occluded
