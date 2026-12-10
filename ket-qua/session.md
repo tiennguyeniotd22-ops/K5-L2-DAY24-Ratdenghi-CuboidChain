@@ -10,14 +10,15 @@
 - SEED: 33
 - Nguồn danh sách: nhóm tự chọn (Coach cho phép), lưu tại `local/frames.txt` (không commit)
 - Quy tắc chọn: phần việc L<n> lấy 6 frame ngẫu nhiên trong `sequence_0<n>` bằng `random.Random(33)`, hai frame cách nhau ≥ 4, bỏ các frame thưa trong `SPARSE_FRAMES` của `scripts/vf_common.py`, đánh số `f00`–`f59` theo thứ tự thời gian của tệp LiDAR
-- SHA256 danh sách frame (in trên stderr của `session.py`): `68056d1c15cb965094f1a5afad127c281ce5f9888d3d51d3fce59453c5a399a4`
+- SHA256 danh sách frame (in trên stderr của `session.py`): `ba637a8577a04264f557687bbfef847abbe7c8d73f4bec429dab29dfcb8d3b97`
+- Thay đổi ở L4 (10/12/2026): bộ ban đầu là `s04f02 s04f32 s04f37 s04f42 s04f48 s04f55`. Tien đã gán nhãn và xuất snapshot vòng 1 trên `s04f23 s04f37 s04f41 s04f48 s04f55 s04f59` (bộ frame cũ, trước khi nhóm đổi danh sách), nên lịch L4 được sửa theo các frame đã làm thật. SHA256 trước khi sửa: `68056d1c15cb965094f1a5afad127c281ce5f9888d3d51d3fce59453c5a399a4`
 
 | Phần việc | Frame |
 | --- | --- |
 | L1 | s01f03 s01f07 s01f15 s01f20 s01f44 s01f49 |
 | L2 | s02f12 s02f17 s02f22 s02f26 s02f45 s02f52 |
 | L3 | s03f11 s03f18 s03f22 s03f32 s03f49 s03f59 |
-| L4 | s04f02 s04f32 s04f37 s04f42 s04f48 s04f55 |
+| L4 | s04f23 s04f37 s04f41 s04f48 s04f55 s04f59 |
 | L5 | s05f00 s05f05 s05f14 s05f30 s05f40 s05f48 |
 
 ## Thành viên và vai cố định
