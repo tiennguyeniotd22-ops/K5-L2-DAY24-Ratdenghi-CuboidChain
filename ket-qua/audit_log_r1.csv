@@ -1,0 +1,5 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
+1,L4,s04f23,13588,Truck,Tien,Trinh,2,E2,chinh,co,T,"Day hop cao hon mat duong 0.44m (R_DAY); da ha day -0.28m xuong con +0.16m"
+1,L4,s04f55,13625,Car,Tien,Trinh,2,E2,chinh,co,PL,"Day hop cao hon mat duong 0.44m (R_DAY); da ha day -0.23m xuong con +0.21m"
+1,L4,s04f23,,Cyclist,Tien,Tran,3,E5,nang,co,T,"Bo sot Cyclist <=30m tai d=14.77m xy=(-1.07,14.74) (235 diem); da ve them hop moi #13644"
+1,L4,s04f23,,Car,Tien,Tran,3,E5,nang,co,T,"Bo sot Car <=30m tai d=23.55m xy=(-3.09,23.34) (282 diem); da ve them hop moi #13645"
