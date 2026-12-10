@@ -1,6 +1,6 @@
 lat,frames,T,K1,K2
-L1,s01f04 s01f19 s01f26 s01f33 s01f40 s01f57,Tran,Sang,Mai
-L2,s02f03 s02f07 s02f15 s02f35 s02f43 s02f48,Sang,Mai,Tien
-L3,s03f03 s03f12 s03f17 s03f22 s03f26 s03f55,Mai,Tien,Trinh
-L4,s04f23 s04f37 s04f41 s04f48 s04f55 s04f59,Tien,Trinh,Tran
-L5,s05f00 s05f05 s05f14 s05f30 s05f46 s05f57,Trinh,Tran,Sang
+L1,s01f03 s01f07 s01f15 s01f20 s01f44 s01f49,Tran,Sang,Mai
+L2,s02f12 s02f17 s02f22 s02f26 s02f45 s02f52,Sang,Mai,Tien
+L3,s03f11 s03f18 s03f22 s03f32 s03f49 s03f59,Mai,Tien,Trinh
+L4,s04f02 s04f32 s04f37 s04f42 s04f48 s04f55,Tien,Trinh,Tran
+L5,s05f00 s05f05 s05f14 s05f30 s05f40 s05f48,Trinh,Tran,Sang
