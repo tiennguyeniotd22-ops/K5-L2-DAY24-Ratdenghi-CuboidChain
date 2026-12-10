@@ -73,26 +73,67 @@ def rule_pts(box, ctx):
     return ["E6"] if len(ctx.points_in_box(box)) < 5 else []
 
 
-def rule_ghost(box, ctx):
-    """Flag E6 ghost cuboids (>=5 points) whose points are mostly ground-level noise.
+def _bev_iou(a, b):
+    dx, dy = a["x"] - b["x"], a["y"] - b["y"]
+    if math.hypot(dx, dy) > (a["l"] + b["l"]) / 2:
+        return 0.0
+    ca, sa = math.cos(a["yaw"]), math.sin(a["yaw"])
+    cb, sb = math.cos(b["yaw"]), math.sin(b["yaw"])
+    def corners(box, c, s):
+        hl, hw = box["l"] / 2, box["w"] / 2
+        return [(box["x"] + c * x - s * y, box["y"] + s * x + c * y)
+                for x, y in ((hl, hw), (hl, -hw), (-hl, -hw), (-hl, hw))]
+    pa, pb = corners(a, ca, sa), corners(b, cb, sb)
+    def proj(poly, ax, ay):
+        vals = [px * ax + py * ay for px, py in poly]
+        return min(vals), max(vals)
+    axes = [(ca, sa), (-sa, ca), (cb, sb), (-sb, cb)]
+    if not all(max(0.0, min(proj(pa, *ax)[1], proj(pb, *ax)[1]) - max(proj(pa, *ax)[0], proj(pb, *ax)[0])) > 0 for ax in axes):
+        inter = 0.0
+    else:
+        inter = max(0.0, min(a["x"] + a["l"] / 2, b["x"] + b["l"] / 2) - max(a["x"] - a["l"] / 2, b["x"] - b["l"] / 2)) * \
+                max(0.0, min(a["y"] + a["w"] / 2, b["y"] + b["w"] / 2) - max(a["y"] - a["w"] / 2, b["y"] - b["w"] / 2))
+    area_a, area_b = a["l"] * a["w"], b["l"] * b["w"]
+    union = area_a + area_b - inter
+    return inter / union if union > 0 else 0.0
 
-    Selected over rule_center (E7) after empirical evaluation on 73 real Data-VF
-    PointPillars boxes (local/pre_L4.csv) and synthetic scenes: raw/non-ground
-    centroid variants triggered on 68/73 (93.2%) real vehicles and signed-extent
-    midpoint variants triggered on 10-18/73 (13.7%-24.7%) due to LiDAR surface and
-    self-occlusion bias, whereas rule_ghost achieved 0/73 false positives while
-    catching ground-clutter ghost boxes (>=5 pts, ground is not None, <5 non-ground
-    points above ground+0.25 or non-ground ratio < 0.25) missed by rule_pts (<5 pts).
-    """
+
+def rule_overlap(box, ctx):
+    for other in ctx.neighbors(box, max(box["l"], box["w"]) + 1.0):
+        if _bev_iou(box, other) > 0.3:
+            return ["E6"]
+    return []
+
+
+def rule_center_offset(box, ctx):
     pts = ctx.points_in_box(box)
-    if len(pts) < 5:
+    if len(pts) < 10:
         return []
-    ground = ctx.ground_z(box)
-    if ground is None:
+    dx = float(np.median(pts[:, 0]) - box["x"])
+    dy = float(np.median(pts[:, 1]) - box["y"])
+    c, s = math.cos(-box["yaw"]), math.sin(-box["yaw"])
+    along = c * dx - s * dy
+    across = s * dx + c * dy
+    if abs(along) > max(0.4, box["l"] * 0.2) or abs(across) > max(0.3, box["w"] * 0.2):
+        return ["E7"]
+    return []
+
+
+def rule_heading_spread(box, ctx):
+    if box["cls"] not in {"Car", "Truck", "Bus"}:
         return []
-    above = pts[pts[:, 2] > ground + 0.25]
-    if len(above) < 5 or len(above) / len(pts) < 0.25:
-        return ["E6"]
+    pts = ctx.points_in_box(box)
+    if len(pts) < 20:
+        return []
+    dx = pts[:, 0] - box["x"]
+    dy = pts[:, 1] - box["y"]
+    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+    along = abs(c * dx + s * dy)
+    across = abs(-s * dx + c * dy)
+    spread_l = float(np.percentile(along, 90))
+    spread_w = float(np.percentile(across, 90))
+    if spread_w > spread_l * 1.2 and spread_w > box["w"] * 0.35 and spread_l < box["l"] * 0.25:
+        return ["E1"]
     return []
 
 

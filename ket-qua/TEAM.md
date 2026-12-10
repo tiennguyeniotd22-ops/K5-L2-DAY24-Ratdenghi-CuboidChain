@@ -26,7 +26,7 @@ Mỗi người ghi một việc đã làm và một thay đổi sẽ thử ở v
 | Thành viên | Việc đã làm | Thay đổi sẽ thử ở vòng 2 |
 | --- | --- | --- |
 | Tran | | |
-| Sang | | |
+| Sang | Làm T L2 (s02f12/s02f17/s02f22/s02f26/s02f45/s02f52), fix 4 cuboid bị nghiêng (rx/ry!=0), rà frame L2 và xuất snapshot r0/r1_T; chuẩn bị checks.py (thêm luật overlap/center/heading). | Chạy checks.py + script_eval trên snapshot T/K1, dùng danh sách cờ để rà lại đáy/kích thước/hướng trước khi lưu và ghi rõ cờ đã xử lý. |
 | Mai | | |
 | Tien | | |
 | Trinh | | |
