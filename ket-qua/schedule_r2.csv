@@ -1,0 +1,6 @@
+lat,frames,T,K1,K2
+L1,s01f03 s01f07 s01f15 s01f20 s01f44 s01f49,Tran,Mai,Sang
+L2,s02f12 s02f17 s02f22 s02f26 s02f45 s02f52,Sang,Tien,Mai
+L3,s03f11 s03f18 s03f22 s03f32 s03f49 s03f59,Mai,Trinh,Tien
+L4,s04f23 s04f37 s04f41 s04f48 s04f55 s04f59,Tien,Tran,Trinh
+L5,s05f00 s05f05 s05f14 s05f30 s05f40 s05f48,Trinh,Sang,Tran
