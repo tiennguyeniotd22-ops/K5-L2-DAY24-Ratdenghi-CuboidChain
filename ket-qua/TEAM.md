@@ -25,7 +25,7 @@ Mỗi người ghi một việc đã làm và một thay đổi sẽ thử ở v
 
 | Thành viên | Việc đã làm | Thay đổi sẽ thử ở vòng 2 |
 | --- | --- | --- |
-| Tran | | |
+| Tran | Soan guideline_v0.md; lam T L1 (Task 18: giu 76/209 hop, chi phi sua 44.5, tiet kiem 41.4%); kiem K2 L4 (2 ca E5) va K1 L5. | Chay cong QC checks.py (R_DAY, R_SIZE) truoc khi chuyen luot va doi chieu camera cho moi hop nghi ngo E6/E8 de giam loi day E2 va occluded E8. |
 | Sang | Làm T L2 (s02f12/s02f17/s02f22/s02f26/s02f45/s02f52), fix 4 cuboid bị nghiêng (rx/ry!=0), rà frame L2 và xuất snapshot r0/r1_T; chuẩn bị checks.py (thêm luật overlap/center/heading). | Chạy checks.py + script_eval trên snapshot T/K1, dùng danh sách cờ để rà lại đáy/kích thước/hướng trước khi lưu và ghi rõ cờ đã xử lý. |
 | Mai | | |
 | Tien | | |
