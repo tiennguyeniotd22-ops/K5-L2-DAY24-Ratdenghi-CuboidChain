@@ -42,7 +42,7 @@ Bí danh dùng thống nhất trong lịch và nhật ký (không dấu, cùng t
 
 | Phần việc | Máy tác giả | Task ID |
 | --- | --- | --- |
-| L1 | Tran | |
+| L1 | Tran | 18 |
 | L2 | Sang | 21 |
 | L3 | Mai | 20 |
 | L4 | Tien | 37 |
