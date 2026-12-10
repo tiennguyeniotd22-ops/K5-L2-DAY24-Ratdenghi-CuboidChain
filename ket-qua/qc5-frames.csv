@@ -1,0 +1,6 @@
+lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
+L1,s01f15,E5F-001,khong_e5,,,,,,"Quet LiDAR Data-VF <=50m (65809 diem, 5 hop; <=30m: 3 hop); cac cum ngoai hop thuoc than xe ego va tuong/cay cao (>2.6m), khong co phuong tien thieu hop",Tien (TV4),,verified_lidar_scan;boxes_50m=5;boxes_30m=3;seed=33
+L2,s02f45,E5F-002,khong_e5,,,,,,"Quet LiDAR Data-VF <=50m (69175 diem, 5 hop; <=30m: 3 hop); cac cum ngoai hop deu cao >3.4m (cay/cong trinh ven duong), khong co phuong tien thieu hop",Tien (TV4),,verified_lidar_scan;boxes_50m=5;boxes_30m=3;seed=33
+L3,s03f32,E5F-003,khong_e5,,,,,,"Quet LiDAR Data-VF <=50m (66845 diem, 5 hop; <=30m: 3 hop); cum ngoai hop thuoc dai cay/nha (>3.0m) va ria ego, khong phat hien vat thieu hop",Tien (TV4),,verified_lidar_scan;boxes_50m=5;boxes_30m=3;seed=33
+L4,s04f55,E5F-004,khong_e5,,,,,,"Quet LiDAR Data-VF <=50m (61863 diem, 8 hop; <=30m: 4 hop); da doi chieu CVAT Task #37 va quet LiDAR <=30m, khong phat hien vat thieu hop",Tien (TV4),,verified_lidar_scan;boxes_50m=8;boxes_30m=4;seed=33
+L5,s05f48,E5F-005,khong_e5,,,,,,"Quet LiDAR Data-VF <=50m (66689 diem, 5 hop; <=30m: 3 hop); cum ngoai hop thuoc hang cay/tuong (>2.6m), khong phat hien vat thieu hop",Tien (TV4),,verified_lidar_scan;boxes_50m=5;boxes_30m=3;seed=33

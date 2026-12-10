@@ -48,8 +48,13 @@ class Context:
             return None
         return ground
 
-    def size_range(self, cls):
-        return tuple((low * 0.85, high * 1.15) for low, high in SIZES[cls])
+    def size_range(self, cls, dist_m=None):
+        """Return (low, high) per axis; Round 2 Don A tightens <= 30 m tolerances."""
+        if dist_m is not None and dist_m <= 30.0:
+            tol = 0.05 if cls in {"Car", "Truck", "Bus"} else 0.10
+        else:
+            tol = 0.15
+        return tuple((low * (1.0 - tol), high * (1.0 + tol)) for low, high in SIZES[cls])
 
     def neighbors(self, box, radius):
         return [other for other in self.boxes if other["id"] != box["id"]
@@ -63,7 +68,8 @@ def rule_day(box, ctx):
 
 
 def rule_size(box, ctx):
-    bounds = ctx.size_range(box["cls"])
+    dist_m = math.hypot(box["x"], box["y"])
+    bounds = ctx.size_range(box["cls"], dist_m=dist_m)
     return ["E3"] if any(not low <= box[axis] <= high
                           for axis, (low, high) in zip(("l", "w", "h"), bounds)) else []
 
@@ -71,6 +77,22 @@ def rule_size(box, ctx):
 def rule_pts(box, ctx):
     # Few points are a reason to inspect E6, including when a real object is occluded.
     return ["E6"] if len(ctx.points_in_box(box)) < 5 else []
+
+
+def rule_ghost(box, ctx):
+    """Flag ego-center (0,0) phantom boxes or ground-clutter ghosts (>= 5 pts, sparse above ground)."""
+    if math.hypot(box["x"], box["y"]) < 1.5:
+        return ["E6"]
+    pts = ctx.points_in_box(box)
+    if len(pts) < 5:
+        return []
+    ground = ctx.ground_z(box)
+    if ground is None:
+        return []
+    above = int(np.count_nonzero(pts[:, 2] > ground + 0.25))
+    if above < 4 or (above / len(pts)) < 0.25:
+        return ["E6"]
+    return []
 
 
 def _bev_iou(a, b):
@@ -107,14 +129,20 @@ def rule_overlap(box, ctx):
 
 def rule_center_offset(box, ctx):
     pts = ctx.points_in_box(box)
-    if len(pts) < 10:
+    if len(pts) < 20:
         return []
-    dx = float(np.median(pts[:, 0]) - box["x"])
-    dy = float(np.median(pts[:, 1]) - box["y"])
-    c, s = math.cos(-box["yaw"]), math.sin(-box["yaw"])
-    along = c * dx - s * dy
-    across = s * dx + c * dy
-    if abs(along) > max(0.4, box["l"] * 0.2) or abs(across) > max(0.3, box["w"] * 0.2):
+    dx = pts[:, 0] - box["x"]
+    dy = pts[:, 1] - box["y"]
+    c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
+    u = c * dx + s * dy
+    v = -s * dx + c * dy
+    span_u = float(np.max(u) - np.min(u))
+    span_v = float(np.max(v) - np.min(v))
+    mid_u = 0.5 * float(np.min(u) + np.max(u))
+    mid_v = 0.5 * float(np.min(v) + np.max(v))
+    bad_u = span_u >= box["l"] * 0.55 and abs(mid_u) > max(0.55, box["l"] * 0.25)
+    bad_v = span_v >= box["w"] * 0.55 and abs(mid_v) > max(0.45, box["w"] * 0.25)
+    if bad_u or bad_v:
         return ["E7"]
     return []
 
