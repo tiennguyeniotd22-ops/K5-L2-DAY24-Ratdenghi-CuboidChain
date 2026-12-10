@@ -45,4 +45,4 @@ Bí danh dùng thống nhất trong lịch và nhật ký (không dấu, cùng t
 | L2 | Sang | |
 | L3 | Mai | |
 | L4 | Tien | |
-| L5 | Trinh | |
+| L5 | Trinh | 32 |
