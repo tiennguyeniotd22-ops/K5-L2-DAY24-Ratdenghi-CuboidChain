@@ -37,5 +37,5 @@
 "1","L3","s03f32","3248","Car","Mai","Mai","3","E6","chinh","co","PL","Ra soat K2; xac nhan hop ma; da xoa; script co R_PTS va R_DAY"
 "1","L3","s03f32","3349","Pedestrian","Mai","Mai","3","E6","chinh","co","T","Ra soat K2; xac nhan hop ma; da xoa; script co R_DAY"
 "1","L3","s03f49","3266","Car","Mai","Mai","3","E6","chinh","co","T","Ra soat K2; xac nhan hop ma; da xoa; script co R_CENTER_OFFSET"
-"1","L3","s03f49","3274","Car","Mai","Mai","3","E6","chinh","co:""PL""","Ra soat K2; xac nhan hop ma; da xoa; script co R_PTS",
+"1","L3","s03f49","3274","Car","Mai","Mai","3","E6","chinh","co","PL","Ra soat K2; xac nhan hop ma; da xoa; script co R_PTS"
 "1","L3","s03f49","3256","Car","Mai","Mai","3","E2","chinh","co","PL","Ra soat K2; xac nhan sai day; da chinh cuboid; script co E7"
